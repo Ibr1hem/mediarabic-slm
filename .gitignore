@@ -1,0 +1,23 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+.next/
+*.log
+
+# Created when you run the app or train a model
+data/conversations/
+data/feedback/
+data/processed/
+data/reports/
+data/vdb/
+data/typos/generated_typo_pairs.jsonl
+models/checkpoints/*/
+models/research/
+models/tokenizer/*.model
+models/tokenizer/*.vocab
+next-env.d.ts

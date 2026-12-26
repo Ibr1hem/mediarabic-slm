@@ -1,0 +1,45 @@
+tokenizer_type: sentencepiece_bpe
+vocab_size: 16000
+byte_fallback: true
+character_coverage: 0.9995
+model_prefix: mediarabic_spm_v0
+input_sentence_size: 0
+shuffle_input_sentence: true
+normalization: custom Arabic normalization before training
+hard_vocab_limit: false
+special_tokens:
+  core:
+    - <SYS>
+    - <USER>
+    - <ASSISTANT>
+    - <CONTEXT>
+    - <TASK>
+    - <STYLE>
+    - <RISK>
+    - <INTENT>
+    - <EOS>
+    - <PAD>
+    - <UNK>
+  task:
+    - <TASK:EXPLAIN_TERM>
+    - <TASK:EXPLAIN_LAB>
+    - <TASK:SIMPLIFY_INSTRUCTION>
+    - <TASK:SPECIALTY_GUIDE>
+    - <TASK:RED_FLAG>
+    - <TASK:REFUSAL>
+    - <TASK:REWRITE_MEDICAL_TEXT>
+    - <TASK:TYPO_TOLERANT>
+  style:
+    - <STYLE:FREEFORM_SIMPLE_ARABIC>
+    - <STYLE:IRAQI_FRIENDLY>
+    - <STYLE:FORMAL_ARABIC>
+    - <STYLE:VERY_SHORT>
+    - <STYLE:DETAILED>
+    - <STYLE:FOR_PATIENT>
+    - <STYLE:FOR_STUDENT>
+  risk:
+    - <RISK:LOW>
+    - <RISK:MEDIUM>
+    - <RISK:HIGH>
+    - <RISK:UNSAFE>
+    - <RISK:RED_FLAG>

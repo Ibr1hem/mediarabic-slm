@@ -1,0 +1,23 @@
+qdrant_url: http://localhost:6333
+embedding_model: local-hash-arabic-medical-v0
+embedding_model_license: internal-project-deterministic-hash
+index_schema_version: v0
+embedding_backend: hash
+embedding_model_revision: ""
+vector_size: 384
+top_k: 5
+max_context_chars: 1800
+collections:
+  - medical_terms
+  - lab_tests
+  - lab_result_states
+  - symptoms
+  - specialties
+  - doctor_instructions
+  - red_flags
+  - abbreviations
+  - typo_variants
+  - safe_health_education
+metadata_filters:
+  review_status: approved
+  allowed_use: education_only

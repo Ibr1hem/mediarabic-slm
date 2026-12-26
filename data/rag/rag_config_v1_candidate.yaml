@@ -1,0 +1,30 @@
+# Intelligence Program I2 candidate config. NOT loaded by the served runtime --
+# apps/api/mediarabic_api/state.py calls load_rag_config() with no path, which
+# always resolves to rag_config_v0.yaml (the hash backend). This file is only
+# consumed by the I2 shadow-comparison harness
+# (scripts/eval_intelligence_program_i2_retrieval_shadow.py) and the versioned
+# candidate index builder. Runtime activation is a separate, later, explicit
+# decision (Phase 7 / I7) that would update state.py to pass this path -- it
+# has not happened yet.
+qdrant_url: http://localhost:6333
+embedding_model: intfloat/multilingual-e5-small
+embedding_model_license: mit
+index_schema_version: v1
+embedding_backend: multilingual-e5-small
+embedding_model_revision: ""
+vector_size: 384
+top_k: 5
+collections:
+  - medical_terms
+  - lab_tests
+  - lab_result_states
+  - symptoms
+  - specialties
+  - doctor_instructions
+  - red_flags
+  - abbreviations
+  - typo_variants
+  - safe_health_education
+metadata_filters:
+  review_status: approved
+  allowed_use: education_only

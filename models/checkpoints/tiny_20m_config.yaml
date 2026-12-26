@@ -1,0 +1,34 @@
+# MediArabic SLM - Phase 4 tiny model config.
+# This is a training-pipeline proof, NOT a medical-quality model.
+# Target: ~20M parameters, comfortable on RTX 5060 Ti 16GB and 16GB system RAM.
+#
+# Rough parameter budget with vocab=10922, tie_embeddings=true:
+#   token embedding (shared with lm head): 10922 * 512   ~= 5.59M
+#   per block: attn 4*512*512 + swiglu 3*512*1024        ~= 2.62M
+#   6 blocks                                              ~= 15.73M
+#   total                                                 ~= 21.3M
+
+architecture: decoder_only_transformer
+tokenizer_path: models/tokenizer/mediarabic_spm_v0.model
+
+# vocab_size: auto -> read GetPieceSize() from the tokenizer above (10922).
+# You may pin an integer instead, but it must match the tokenizer.
+vocab_size: auto
+
+max_seq_len: 512
+
+n_layers: 6
+n_heads: 8
+d_model: 512
+d_ff: 1024
+
+dropout: 0.1
+attention_dropout: 0.0
+
+rope_theta: 10000.0
+
+tie_embeddings: true
+norm_type: rmsnorm        # rmsnorm | layernorm
+mlp_type: swiglu          # swiglu | gelu
+norm_eps: 1.0e-5
+init_std: 0.02
